@@ -5,6 +5,7 @@ setlocal
 
 set "STLINK_GENERATOR=Visual Studio 17 2022"
 set "STLINK_BUILD_DIR=build/msvc-vcpkg-vs17"
+set "STLINK_BUILD_DIR_x86=%STLINK_BUILD_DIR%_x86"
 set "STLINK_CMAKE_MIN=3.21"
 set "STLINK_VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 if exist "%STLINK_VSWHERE%" (
@@ -17,6 +18,7 @@ if exist "%STLINK_VSWHERE%" (
         REM set "STLINK_CMAKE_MIN=4.2"
 		set "STLINK_GENERATOR=Visual Studio 17 2022"
 		set "STLINK_BUILD_DIR=build/msvc-vcpkg-vs17"
+		set "STLINK_BUILD_DIR_x86=%STLINK_BUILD_DIR%_x86"
 		set "STLINK_CMAKE_MIN=3.21"
     )
 )
