@@ -35,11 +35,17 @@ if "%STLINK_CMAKE_TOO_OLD%"=="1" (
     exit /b 1
 )
 
-echo Using %STLINK_GENERATOR%
+echo Compile for x64 using %STLINK_GENERATOR%
 cmake -S . -B "%STLINK_BUILD_DIR%" -G "%STLINK_GENERATOR%" -A x64 -DCMAKE_C_FLAGS_INIT="/FIwinsock2.h" ^
     "-DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" || goto :error
 cmake --build "%STLINK_BUILD_DIR%" --config Release || goto :error
 cmake --build "%STLINK_BUILD_DIR%" --config Release --target package || goto :error
+
+echo Compile for x86 using %STLINK_GENERATOR%
+cmake -S . -B "%STLINK_BUILD_DIR_x86%" -G "%STLINK_GENERATOR%" -A Win32 -DCMAKE_C_FLAGS_INIT="/FIwinsock2.h" ^
+    "-DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x86-windows || goto :error
+cmake --build "%STLINK_BUILD_DIR_x86%" --config Release || goto :error
+cmake --build "%STLINK_BUILD_DIR_x86%" --config Release --target package || goto :error
 
 :ok
 exit /b 0
