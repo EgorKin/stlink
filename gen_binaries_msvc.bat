@@ -12,9 +12,12 @@ if exist "%STLINK_VSWHERE%" (
         -products * -version "[17.0,18.0,19.0)" ^
         -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 ^
         -property installationPath') do (
-        set "STLINK_GENERATOR=Visual Studio 18 2026"
-        set "STLINK_BUILD_DIR=build/msvc-vcpkg-vs18"
-        set "STLINK_CMAKE_MIN=4.2"
+        REM set "STLINK_GENERATOR=Visual Studio 18 2026"
+        REM set "STLINK_BUILD_DIR=build/msvc-vcpkg-vs18"
+        REM set "STLINK_CMAKE_MIN=4.2"
+		set "STLINK_GENERATOR=Visual Studio 17 2022"
+		set "STLINK_BUILD_DIR=build/msvc-vcpkg-vs17"
+		set "STLINK_CMAKE_MIN=3.21"
     )
 )
 
