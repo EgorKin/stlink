@@ -381,3 +381,18 @@ if (NOT TARGET uninstall)
         -P ${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake
         )
 endif()
+
+
+###
+# C# Wrapper DLL
+###
+add_library(stlink_wrapper SHARED src/stlink-gui/stlink_wrapper.c)
+
+target_link_libraries(stlink_wrapper PRIVATE ${STLINK_LIB_STATIC})
+
+install(TARGETS stlink_wrapper
+        RUNTIME_DEPENDENCY_SET stlink_deps
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+        LIBRARY DESTINATION ${CMAKE_INSTALL_BINDIR}
+        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
